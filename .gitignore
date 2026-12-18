@@ -13,3 +13,13 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Secrets: never committed
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
