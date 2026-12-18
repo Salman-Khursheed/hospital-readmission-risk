@@ -1,7 +1,12 @@
+# App runtime (Streamlit Community Cloud installs this file). Pinned: the saved models need
+# the same scikit-learn to load.
 pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
 scikit-learn==1.9.1
-matplotlib==3.11.2
-seaborn==0.13.2
+joblib==1.6.0
 shap==0.54.1
-jupyter
-ipykernel
+pydantic==2.14.4
+typer==0.29.4
+streamlit==1.68.0
+altair==6.4.0
