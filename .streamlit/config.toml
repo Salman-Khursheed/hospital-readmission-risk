@@ -1,0 +1,19 @@
+# Almanac theme (hex values of the oklch tokens in app/style.css)
+[theme]
+base = "light"
+primaryColor = "#970d63"
+backgroundColor = "#c4cbd2"
+secondaryBackgroundColor = "#e5eaef"
+textColor = "#182027"
+borderColor = "#a1a9af"
+baseRadius = "2px"
+font = "Newsreader:https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+headingFont = "Hanken Grotesk:https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+showWidgetBorder = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

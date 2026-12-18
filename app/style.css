@@ -1,0 +1,145 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Almanac (by request)
+ * nav: Streamlit top navigation, four pages · signature: the patient's risk as one mono figure on the printed sheet, its three reasons beneath · states: loading (Streamlit), invalid input (error line), full
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: Streamlit owns the controls' markup, so the theme reaches them through config.toml and a few overrides rather than its own components */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --color-paper: oklch(84% 0.012 245);
+  --color-paper-2: oklch(81% 0.012 245);
+  --color-ink: oklch(16% 0.020 245);
+  --color-ink-2: oklch(24% 0.018 245);
+  --color-muted: oklch(38% 0.016 245);
+  --color-rule: oklch(73% 0.013 240);
+  --color-rule-2: oklch(32% 0.018 240);
+  --color-accent: oklch(45% 0.180 350);
+  --color-accent-2: oklch(37% 0.160 350);
+  --color-accent-ink: oklch(97% 0.006 245);
+  --color-focus: oklch(46% 0.190 350);
+  --color-sheet: oklch(93.5% 0.008 245);
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --radius-control: 2px;
+  --tracking-display: -0.02em;
+}
+
+html, body { overflow-x: clip; }
+
+body, .stApp, .stMarkdown, p, li, label, .stCaption {
+  font-family: var(--font-body);
+  color: var(--color-ink-2);
+}
+.stApp { background: var(--color-paper); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink) !important;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+h1 { line-height: 1.05; }
+h1, h2, h3 { text-wrap: balance; }
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-rule-2) var(--color-paper-2); }
+
+/* the printed sheet: results and tables sit on it under a 2px ink rule */
+.sheet {
+  background: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  padding: 1rem 1.25rem 1.1rem;
+  margin: 0 0 1rem;
+}
+.sheet h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.sheet .label { font: 500 0.9rem/1.3 var(--font-body); color: var(--color-muted); margin: 0; }
+.sheet .figure {
+  font: 500 3.4rem/1 var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  margin: 0.15rem 0 0.35rem;
+}
+.sheet .figure.flagged { color: var(--color-accent); }
+.sheet .note { margin: 0.25rem 0 0; }
+.sheet .decision {
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-top: 0.6rem;
+  margin-top: 0.6rem;
+  font: 600 1.05rem/1.3 var(--font-display);
+  color: var(--color-ink);
+}
+.sheet .decision.flagged { color: var(--color-accent); }
+
+.num, td.num, .sheet td.num {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.ledger { width: 100%; border-collapse: collapse; font-family: var(--font-body); }
+table.ledger thead th {
+  font: 500 0.9rem/1.3 var(--font-body);
+  color: var(--color-muted);
+  text-align: left;
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  padding: 0.35rem 0.5rem;
+}
+table.ledger thead th.num { text-align: right; }
+table.ledger td { border-top: var(--rule-hair) solid var(--color-rule); padding: 0.35rem 0.5rem; }
+table.ledger tr.point td { color: var(--color-accent); font-weight: 500; }
+table.ledger tr.small td { color: var(--color-muted); }
+
+ol.reasons { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+ol.reasons li { margin: 0.15rem 0; }
+
+/* controls: square, 2px at most; one magenta filled control */
+.stButton > button, .stDownloadButton > button {
+  border-radius: var(--radius-control);
+  font-family: var(--font-display);
+  font-weight: 500;
+  border: var(--rule-hair) solid var(--color-ink);
+  color: var(--color-ink);
+  background: transparent;
+}
+.stButton > button[kind="primary"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.stButton > button[kind="primary"]:hover { background: var(--color-accent-2); }
+.stButton > button:active { transform: translateY(1px); }
+.stButton > button[kind="primary"]:active { background: var(--color-accent-2); }
+.stButton > button:focus-visible,
+a:focus-visible,
+[data-baseweb="select"]:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+[data-baseweb="select"] > div, [data-baseweb="input"], .stNumberInput input {
+  border-radius: var(--radius-control) !important;
+}
+
+a { color: var(--color-ink); text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* charts are printed on the sheet too */
+[data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]) {
+  background: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  padding: 1rem 1.25rem 0.75rem;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+hr { border: none; border-top: var(--rule-hair) solid var(--color-rule); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

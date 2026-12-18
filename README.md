@@ -120,35 +120,65 @@ A patient is worth calling when `risk x 0.18 x $15,000 > $500`, i.e. **risk > 0.
 - Chose the decision threshold by cost instead of accuracy: at **0.18** (matching the 0.185 implied by the calibrated probabilities), the model flags **12.3%** of patients and catches **27.7%** of readmissions at **25.7%** precision, an estimated **~$23,700 net saving per 1,000 discharges** under stated assumptions, with a 9-scenario sensitivity analysis.
 - Explained the model with permutation importance and SHAP (prior inpatient visits and discharge destination dominate) and audited fairness by race, gender and age, finding a significant recall gap for patients aged 70+ (**24.4%** vs **36.1%** for under-50s).
 
+## Web app
+
+A Streamlit app on top of the same model: score a sample patient (or edit one) and see the top three SHAP reasons, choose the follow-up threshold with cost sliders, check recall and false positive rate by age, race and gender, and read the [model card](MODEL_CARD.md).
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+The app calls one stable function, `readmission.predict.predict(patient)`, which returns the risk, whether the patient is flagged at the threshold, the top three reasons and the model version. The same function is served by a small FastAPI service (`POST /predict`, `GET /health`):
+
+```bash
+uvicorn api.main:app            # after `pip install -e .` (see below), or with Docker:
+docker build -f api/Dockerfile -t readmission-api . && docker run -p 8000:8000 readmission-api
+```
+
 ## How to reproduce
 
 ```bash
 conda create -n readmission python=3.12 -y
 conda activate readmission
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+pip install -e .
 ```
 
-1. Download the dataset zip from the [UCI page](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008) and unzip `diabetic_data.csv` and `IDS_mapping.csv` into `data/raw/`.
-2. Run the notebooks in order, `01` to `05`. Notebooks 02 and 03 create `data/processed/` and `models/`, which the later notebooks read.
+One command downloads the UCI data into `data/raw/`, cleans it, trains both models, picks the threshold and writes the app's extracts:
 
-The random seed is fixed (42), so the numbers above reproduce exactly.
+```bash
+python -m readmission.pipeline all
+```
+
+It prints test ROC-AUC 0.678, PR-AUC 0.237, threshold 0.18, savings of $23,691 per 1,000 discharges and 70+ recall of 24.4%: the same numbers as the notebooks, which stay as the step-by-step story (`01` to `05`). The random seed is fixed (42).
+
+Tests and lint (also run by GitHub Actions on every push and pull request):
+
+```bash
+pytest
+ruff check . && ruff format --check .
+```
 
 ## Project structure
 
 ```
 readmission/
-  README.md
-  requirements.txt
-  data/raw/            original UCI files (not in repo; download as above)
-  data/processed/      cleaned table + train/test split (created by notebooks)
-  models/              fitted models + chosen threshold (created by notebooks)
-  notebooks/           01_explore ... 05_explain_fairness
-  reports/figures/     all charts used above
+  README.md, MODEL_CARD.md
+  requirements.txt          app runtime (pinned; Streamlit Community Cloud reads it)
+  requirements-dev.txt      everything: app, API, tests, notebooks
+  src/readmission/          data cleaning, features, training, threshold, fairness, predict, pipeline
+  app/                      Streamlit app; app/assets/ holds the small extracts it reads
+  api/                      FastAPI service and Dockerfile
+  models/                   fitted models, threshold and metadata (small, committed)
+  tests/                    pytest suite; tests/fixtures/ has a 56-row sample of the raw data
+  notebooks/                01_explore ... 05_explain_fairness
+  reports/figures/          charts used above
+  data/                     raw and processed data (not in repo; the pipeline downloads it)
 ```
 
 ## Tools
 
-Python 3.12 · pandas · scikit-learn (Pipeline, ColumnTransformer, StratifiedGroupKFold, HistGradientBoostingClassifier, permutation_importance) · SHAP · matplotlib · seaborn · Jupyter
+Python 3.12 · pandas · scikit-learn (Pipeline, ColumnTransformer, StratifiedGroupKFold, HistGradientBoostingClassifier, permutation_importance) · SHAP · matplotlib · seaborn · Jupyter · Streamlit · Altair · FastAPI · Pydantic · Typer · pytest · ruff · GitHub Actions
 
 ## Author
 
