@@ -1,5 +1,10 @@
 # Hospital Readmission Risk: Who Needs Follow-Up Care?
 
+[![Try it live](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://readmission-risk-demo.streamlit.app)
+[![CI](https://github.com/Salman-Khursheed/hospital-readmission-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/Salman-Khursheed/hospital-readmission-risk/actions/workflows/ci.yml)
+
+**Try it live:** [readmission-risk-demo.streamlit.app](https://readmission-risk-demo.streamlit.app) (the app sleeps when unused and takes about 30 seconds to wake).
+
 Predicting which diabetic patients will be readmitted to hospital within 30 days, so a hospital can target follow-up calls and visits where they save the most money and the most readmissions.
 
 **Headline result:** a gradient boosting model, used with a cost-based decision threshold, flags **12.3%** of discharged patients and catches **27.7%** of 30-day readmissions. One in four flagged patients is actually readmitted (precision **25.7%**), compared with one in nine picked at random (11.4%). Under stated cost assumptions, that works out to an estimated **net saving of ~$23,700 per 1,000 discharges**. Flagging every patient instead would *lose* ~$192,500 per 1,000.
@@ -123,6 +128,8 @@ A patient is worth calling when `risk x 0.18 x $15,000 > $500`, i.e. **risk > 0.
 ## Web app
 
 A Streamlit app on top of the same model: score a sample patient (or edit one) and see the top three SHAP reasons, choose the follow-up threshold with cost sliders, check recall and false positive rate by age, race and gender, and read the [model card](MODEL_CARD.md).
+
+Live: [readmission-risk-demo.streamlit.app](https://readmission-risk-demo.streamlit.app). To run it locally:
 
 ```bash
 streamlit run app/streamlit_app.py
